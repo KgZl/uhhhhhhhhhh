@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hi Princess 💖</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeaf3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Pacifico', 
+    }
+
+    .intro-card {
+      background: white;
+      padding: 70px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(255, 105, 180, 0.3);
+      max-width: 700px;
+      animation: fadeIn 1.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #ff4f9a;
+      margin-bottom: 50px;
+      line-height: 1.4;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    button {
+      padding: 18px 45px;
+      font-size: 1.3rem;
+      border-radius: 40px;
+      border: none;
+      cursor: pointer;
+      background: #ff4f9a;
+      color: white;
+      box-shadow: 0 15px 30px rgba(255, 79, 154, 0.45);
+      transition: transform 0.3s ease;
+      font-family: 'Pacifico', cursive;
+    }
+
+    button:hover {
+      transform: scale(1.15);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="intro-card">
+    <h1>
+      Uhhhhhh HIIIIIII MY PRINCESSSSSSS😝😝 <br><br>
+      soooooo i have a quick and very important question to ask you...
+    </h1>
+
+    <a href="Valentine.html">
+      <button>Continue 💕</button>
+    </a>
+  </div>
+<script>
+  const music = document.getElementById("bgMusic");
+  let volume = 0;
+
+  function fadeInMusic() {
+    music.muted = false;
+    music.volume = 0;
+    music.play();
+
+    const fade = setInterval(() => {
+      if (volume < 0.4) {
+        volume += 0.02;
+        music.volume = volume;
+      } else {
+        clearInterval(fade);
+      }
+    }, 200);
+
+    document.removeEventListener("click", fadeInMusic);
+    document.removeEventListener("mousemove", fadeInMusic);
+    document.removeEventListener("keydown", fadeInMusic);
+  }
+
+  document.addEventListener("click", fadeInMusic);
+  document.addEventListener("mousemove", fadeInMusic);
+  document.addEventListener("keydown", fadeInMusic);
+</script>
+
+</body>
+</html>

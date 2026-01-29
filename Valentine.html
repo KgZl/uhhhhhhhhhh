@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine 💘</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #ffd6e8, #ffeaf3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: 'Pacifico', 
+    }
+
+    .card {
+      background: white;
+      padding: 55px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+      max-width: 550px;
+      z-index: 3;
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      color: #ff4f9a;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.3rem;
+      color: #555;
+      margin-bottom: 25px;
+    }
+
+    #countdown {
+      font-size: 1.1rem;
+      color: #ff4f9a;
+      margin-bottom: 35px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    button {
+      padding: 16px 38px;
+      border-radius: 40px;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Pacifico', cursive;
+    }
+
+    #yes {
+      background: #ff4f9a;
+      color: white;
+      box-shadow: 0 12px 25px rgba(255, 79, 154, 0.45);
+    }
+
+    #yes:hover {
+      transform: scale(1.15);
+    }
+
+    #no {
+      background: #f3f3f3;
+      color: #555;
+      position: relative;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .floating {
+  position: fixed;
+  bottom: -50px;
+  font-size: 26px;
+  animation: floatUp linear forwards;
+  opacity: 0.85;
+  z-index: 1;
+  pointer-events: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.3);
+    opacity: 0;
+  }
+}
+
+	
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.6); opacity: 0; }
+      100% { transform: translateY(-10vh) scale(1.3); opacity: 0; }
+    }
+
+    .confetti {
+      position: absolute;
+      font-size: 24px;
+      animation: explode 1.5s ease forwards;
+      z-index: 4;
+    }
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--x), var(--y)) scale(0.3);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" autoplay loop muted>
+  <source src="moon-river-frank-ocean.mp3" type="audio/mpeg">
+</audio>
+
+  <div class="card" id="card">
+    <h1>Heyyy princessss...</h1>
+    <p>uhhh may you please be my Valentine??? (kinda nervous icl) 🤔 </p>
+
+    <div id="countdown">
+      <strong id="days">00</strong> days ·
+      <strong id="hours">00</strong> hrs ·
+      <strong id="minutes">00</strong> min ·
+      <strong id="seconds">00</strong> sec
+    </div>
+
+    <div class="buttons">
+      <button id="yes">Yes 😝</button>
+      <button id="no">No 🙄</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="yesCard">
+    <h1>YAYYYYY 🤸‍♂️💘</h1>
+    <p>
+      RAHHHHHHHHHHHHHHHHHHHHH, AHHHHHHHHHH I CANT'TT WAITTTTTTTT😝🤸‍♂️<br>
+      Happy Valentine’s Day My Princess ❤️
+    </p>
+  </div>
+
+  <script>
+    const valentinesDay = new Date("February 14, 2026 00:00:00").getTime();
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const d = valentinesDay - now;
+      document.getElementById("days").textContent = Math.floor(d / (1000*60*60*24));
+      document.getElementById("hours").textContent = Math.floor((d % (1000*60*60*24)) / (1000*60*60));
+      document.getElementById("minutes").textContent = Math.floor((d % (1000*60*60)) / (1000*60));
+      document.getElementById("seconds").textContent = Math.floor((d % (1000*60)) / 1000);
+    }, 1000);
+
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const card = document.getElementById("card");
+    const yesCard = document.getElementById("yesCard");
+    const music = document.getElementById("bgMusic");
+let volume = 0;
+
+function fadeInMusic() {
+  music.muted = false;
+  music.volume = 0;
+  music.play();
+
+  const fade = setInterval(() => {
+    if (volume < 0.3) {
+      volume += 0.02;
+      music.volume = volume;
+    } else {
+      clearInterval(fade);
+    }
+  }, 200);
+
+  document.removeEventListener("click", fadeInMusic);
+  document.removeEventListener("mousemove", fadeInMusic);
+  document.removeEventListener("keydown", fadeInMusic);
+}
+
+document.addEventListener("click", fadeInMusic);
+document.addEventListener("mousemove", fadeInMusic);
+document.addEventListener("keydown", fadeInMusic);
+
+
+    noBtn.addEventListener("mouseover", () => {
+      noBtn.style.transform = `translate(${Math.random()*300-150}px, ${Math.random()*300-150}px)`;
+    });
+
+    yesBtn.addEventListener("click", () => {
+      music.play();
+      card.classList.add("hidden");
+      yesCard.classList.remove("hidden");
+      document.getElementById("countdown").style.display = "none";
+
+      for (let i = 0; i < 40; i++) {
+        const c = document.createElement("div");
+        c.classList.add("confetti");
+        c.textContent = "💖";
+        c.style.left = "50%";
+        c.style.top = "50%";
+        c.style.setProperty("--x", `${Math.random()*400-200}px`);
+        c.style.setProperty("--y", `${Math.random()*400-200}px`);
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 1500);
+      }
+    });
+
+    const floatingEmojis = ["💖", "💗", "🌸", "🌹", "🌷"];
+
+setInterval(() => {
+  const item = document.createElement("div");
+  item.className = "floating";
+  item.textContent =
+    floatingEmojis[Math.floor(Math.random() * floatingEmojis.length)];
+
+  item.style.left = Math.random() * 100 + "vw";
+  item.style.animationDuration = Math.random() * 4 + 8 + "s";
+
+  document.body.appendChild(item);
+
+  setTimeout(() => {
+    item.remove();
+  }, 9000);
+}, 350);
+
+  </script>
+
+</body>
+</html>
